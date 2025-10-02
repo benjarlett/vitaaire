@@ -1,0 +1,18 @@
+[Unit]
+Description=Vita Aire Web UI
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/npm start
+WorkingDirectory=/home/pi/webui
+Restart=always
+User=pi
+Environment=NODE_ENV=production
+Environment=DISPLAY=:0
+Environment=XDG_RUNTIME_DIR=/run/user/1000 # Assuming pi user has UID 1000
+StandardOutput=syslog
+StandardError=syslog
+SyslogIdentifier=webui
+
+[Install]
+WantedBy=multi-user.target
